@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorium Pembelajaran Blockchain</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-link"></i>
+            <span>Lab Blockchain</span>
+        </div>
+        <div class="nav-links">
+            <button id="tab-home" class="active"><i class="fas fa-home"></i> Beranda</button>
+            <button id="tab-hash"><i class="fas fa-hashtag"></i> Hash</button>
+            <button id="tab-block"><i class="fas fa-cube"></i> Blok</button>
+            <button id="tab-chain"><i class="fas fa-link"></i> Blockchain</button>
+            <button id="tab-ecc"><i class="fas fa-signature"></i> ECC Signature</button>
+            <button id="tab-consensus"><i class="fas fa-users"></i> Konsensus</button>
+            <button id="tab-about"><i class="fas fa-user"></i> About Me</button>
+        </div>
+    </nav>
+
+    <!-- Page: Home -->
+    <div id="page-home" class="page active">
+        <div class="hero-section">
+            <h1><i class="fas fa-cube"></i> Laboratorium Pembelajaran Blockchain</h1>
+            <div id="datetime" class="datetime-display"></div>
+            <p class="hero-subtitle">Pelajari teknologi blockchain melalui simulasi interaktif</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3>Generator Hash</h3>
+                <p>Hasilkan nilai hash kriptografi SHA-256 dari teks input apa pun. Pahami bagaimana fungsi hash membuat sidik jari digital yang unik.</p>
+                <div class="tech-tag">SHA-256</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3>Single Blok</h3>
+                <p>Simulasi proses penambangan satu blok dengan kontrol kesulitan dan kecepatan yang dapat disesuaikan. Pelajari tentang nonce dan proof-of-work.</p>
+                <div class="tech-tag">Proof-of-Work</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <h3>Blockchain</h3>
+                <p>Buat dan kelola blockchain lengkap dengan banyak blok. Setiap blok berisi data, timestamp, nonce, dan hash kriptografi.</p>
+                <div class="tech-tag">Validasi Rantai</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-signature"></i>
+                </div>
+                <h3>Signature ECC</h3>
+                <p>Hasilkan pasangan kunci dan buat/verifikasi tanda tangan digital menggunakan Elliptic Curve Cryptography (secp256k1 - sama seperti Bitcoin).</p>
+                <div class="tech-tag">Elliptic Curve</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Simulasi Konsensus</h3>
+                <p>Simulasikan jaringan blockchain 3-node dengan pool transaksi, penambangan, dan algoritma konsensus untuk menjaga kesepakatan jaringan.</p>
+                <div class="tech-tag">Konsensus Terdistribusi</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Sumber Belajar</h3>
+                <p>Jelajahi konsep blockchain, algoritma, dan implementasi praktis melalui simulasi langsung dan penjelasan rinci.</p>
+                <div class="tech-tag">Pembelajaran Interaktif</div>
+            </div>
+        </div>
+
+        <div class="learning-section">
+            <h2><i class="fas fa-book-open"></i> Panduan Belajar</h2>
+            <div class="guide-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Mulai dengan Fungsi Hash</h4>
+                    <p>Pahami cara kerja fungsi hash kriptografi dengan memasukkan input berbeda dan mengamati output hash yang unik.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Eksperimen dengan Satu Blok</h4>
+                    <p>Coba tambang blok dengan data berbeda dan amati bagaimana mengubah nonce memengaruhi hash yang dihasilkan.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Bangun Blockchain</h4>
+                    <p>Buat beberapa blok dan lihat bagaimana mereka terhubung melalui hash kriptografi untuk membentuk rantai yang tidak dapat diubah.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Jelajahi Tanda Tangan Digital</h4>
+                    <p>Hasilkan pasangan kunci, tandatangani pesan, dan verifikasi tanda tangan untuk memahami bagaimana transaksi blockchain diamankan.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h4>Simulasikan Konsensus</h4>
+                    <p>Buat transaksi, tambang blok di banyak node, dan amati bagaimana konsensus menjaga integritas jaringan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Hash -->
+    <div id="page-hash" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-hashtag"></i> Generator Hash</h2>
+            <p class="page-description">Hasilkan nilai hash kriptografi SHA-256. SHA-256 menghasilkan nilai hash 256-bit (32-byte), biasanya dirender sebagai string heksadesimal 64 karakter.</p>
+        </div>
+        
+        <div class="card">
+            <label for="hash-input"><i class="fas fa-keyboard"></i> Input Teks:</label>
+            <textarea id="hash-input" rows="4" placeholder="Masukkan teks untuk di-hash..."></textarea>
+            <div class="info-tip">
+                <i class="fas fa-info-circle"></i>
+                Perubahan apa pun pada input akan menghasilkan hash yang sangat berbeda (efek avalanche).
+            </div>
+            <label><i class="fas fa-fingerprint"></i> Hash SHA-256:</label>
+            <div id="hash-output" class="output code-output"></div>
+        </div>
+    </div>
+
+    <!-- Page: Single Block -->
+    <div id="page-block" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-cube"></i> Single Block</h2>
+            <p class="page-description">Simulasikan proses penambangan satu blok blockchain. Sesuaikan kecepatan penambangan dan amati bagaimana nonce yang berbeda menghasilkan hash yang berbeda.</p>
+        </div>
+        
+        <div class="card">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="block-number"><i class="fas fa-hashtag"></i> Nomor Blok:</label>
+                    <input id="block-number" type="number" min="0" value="0" />
+                </div>
+                <div class="form-group">
+                    <label for="block-timestamp"><i class="fas fa-clock"></i> Timestamp:</label>
+                    <input id="block-timestamp" type="text" readonly />
+                </div>
+            </div>
+
+            <label for="block-data"><i class="fas fa-database"></i> Data Blok:</label>
+            <textarea id="block-data" rows="4" placeholder="Masukkan data blok..."></textarea>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="block-nonce"><i class="fas fa-calculator"></i> Nonce:</label>
+                    <input id="block-nonce" type="text" maxlength="9" placeholder="0" />
+                </div>
+                <div class="form-group">
+                    <label for="speed-control"><i class="fas fa-tachometer-alt"></i> Kecepatan Penambangan:</label>
+                    <select id="speed-control">
+                        <option value="1">Kecepatan Normal</option>
+                        <option value="10">10x Lebih Cepat</option>
+                        <option value="50">50x Lebih Cepat</option>
+                    </select>
+                </div>
+            </div>
+
+            <label><i class="fas fa-fingerprint"></i> Hash Blok:</label>
+            <div id="block-hash" class="output code-output"></div>
+
+            <div class="button-group">
+                <button id="btn-mine" class="btn-primary"><i class="fas fa-hammer"></i> Tambang Blok</button>
+            </div>
+
+            <div id="mining-status" class="status-box"></div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-lightbulb"></i> Cara Kerja Penambangan:</h4>
+                <p>Proses penambangan melibatkan pencarian nilai nonce yang menghasilkan hash yang dimulai dengan '0000' (proof-of-work). Penambang mencoba berbagai nilai nonce hingga menemukan yang memenuhi persyaratan kesulitan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Block Chain -->
+    <div id="page-chain" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-link"></i> Simulasi Blockchain</h2>
+            <p class="page-description">Bangun blockchain lengkap dengan menambahkan banyak blok. Setiap blok berisi hash dari blok sebelumnya, menciptakan blockchain yang tidak dapat diubah.</p>
+        </div>
+        
+        <div class="card">
+            <div class="blockchain-header">
+                <h3>Blok-blok Blockchain</h3>
+                <button id="btn-add-block" class="btn-primary"><i class="fas fa-plus"></i> Tambah Blok</button>
+            </div>
+            
+            <div id="blockchain" class="blockchain-container"></div>
+            
+            <!-- Tabel Blockchain Baru -->
+            <div class="table-container">
+                <table id="blockchain-table">
+                    <thead>
+                        <tr>
+                            <th>Blok #</th>
+                            <th>Hash Sebelumnya</th>
+                            <th>Data</th>
+                            <th>Timestamp</th>
+                            <th>Nonce</th>
+                            <th>Hash</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blockchain-table-body">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="button-group">
+                <button id="btn-verify-table" class="btn-secondary"><i class="fas fa-check-circle"></i> Verifikasi Blockchain</button>
+                <button id="btn-refresh-table" class="btn-primary"><i class="fas fa-sync-alt"></i> Refresh Tabel</button>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-lightbulb"></i> Prinsip Blockchain:</h4>
+                <p>Setiap blok berisi: Hash Sebelumnya (terhubung ke blok sebelumnya), Data (transaksi atau informasi), Timestamp, Nonce (proof-of-work), dan Hash (sidik jari kriptografi). Mengubah data apa pun dalam blok akan membuat tidak valid semua blok berikutnya.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page ECC Signature -->
+    <div id="page-ecc" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-signature"></i> Tanda Tangan Digital ECC</h2>
+            <p class="page-description">Hasilkan pasangan kunci Elliptic Curve Cryptography (ECC) dan buat/verifikasi tanda tangan digital menggunakan kurva secp256k1 (sama seperti Bitcoin).</p>
+        </div>
+        
+        <div class="card">
+            <div class="button-group">
+                <button id="btn-generate-key" class="btn-primary"><i class="fas fa-key"></i> Hasilkan Pasangan Kunci</button>
+            </div>
+            <p class="info-text"><i class="fas fa-info-circle"></i> Anda dapat mengedit kunci yang dihasilkan untuk tujuan pengujingan.</p>
+
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label><i class="fas fa-lock-open"></i> Kunci Publik:</label>
+                    <textarea id="ecc-public" rows="3" placeholder="Kunci publik akan muncul di sini..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label><i class="fas fa-lock"></i> Kunci Privat:</label>
+                    <textarea id="ecc-private" rows="3" placeholder="Kunci privat akan muncul di sini..."></textarea>
+                    <p class="warning-text"><i class="fas fa-exclamation-triangle"></i> Jaga kerahasiaan kunci privat! Jangan pernah membagikannya.</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <label><i class="fas fa-envelope"></i> Pesan untuk Ditandatangani:</label>
+            <textarea id="ecc-message" rows="3" placeholder="Masukkan pesan untuk ditandatangani..."></textarea>
+
+            <div class="button-group">
+                <button id="btn-sign" class="btn-secondary"><i class="fas fa-pen"></i> Tandatangani Pesan</button>
+            </div>
+
+            <label><i class="fas fa-signature"></i> Tanda Tangan Digital (DER hex):</label>
+            <textarea id="ecc-signature" rows="3" readonly placeholder="Tanda tangan akan muncul di sini..."></textarea>
+
+            <div class="divider"></div>
+
+            <div class="button-group">
+                <button id="btn-verify" class="btn-success"><i class="fas fa-check-circle"></i> Verifikasi Tanda Tangan</button>
+            </div>
+            
+            <div id="ecc-verify-result" class="output result-box"></div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-lightbulb"></i> Cara Kerja ECC:</h4>
+                <p>Elliptic Curve Cryptography menggunakan properti matematika kurva eliptik di atas bidang terbatas. Kunci privat adalah angka acak, sedangkan kunci publik diturunkan darinya. Tanda tangan dibuat menggunakan kunci privat dan diverifikasi dengan kunci publik.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Konsensus -->
+    <div id="page-consensus" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-users"></i> Simulasi Konsensus</h2>
+            <p class="page-description">Simulasikan jaringan blockchain 3-node dengan pemrosesan transaksi, penambangan, dan algoritma konsensus.</p>
+        </div>
+        
+        <div class="card">
+            <h3><i class="fas fa-wallet"></i> Dompet Pengguna</h3>
+            <div class="wallets">
+                <div class="wallet">
+                    <div class="wallet-header">
+                        <i class="fas fa-user-circle user-a"></i>
+                        <h4>Pengguna A</h4>
+                    </div>
+                    <div class="wallet-balance">
+                        <span>Saldo:</span>
+                        <span class="balance-amount" id="saldo-A">100</span> koin
+                    </div>
+                    <div class="wallet-controls">
+                        <label>Kepada:</label>
+                        <select id="receiver-A">
+                            <option value="B">Pengguna B</option>
+                            <option value="C">Pengguna C</option>
+                        </select>
+                        <label>Jumlah:</label>
+                        <input id="amount-A" type="number" min="1" value="10" />
+                        <button id="send-A" class="btn-small"><i class="fas fa-paper-plane"></i> Kirim</button>
+                    </div>
+                </div>
+
+                <div class="wallet">
+                    <div class="wallet-header">
+                        <i class="fas fa-user-circle user-b"></i>
+                        <h4>Pengguna B</h4>
+                    </div>
+                    <div class="wallet-balance">
+                        <span>Saldo:</span>
+                        <span class="balance-amount" id="saldo-B">100</span> koin
+                    </div>
+                    <div class="wallet-controls">
+                        <label>Kepada:</label>
+                        <select id="receiver-B">
+                            <option value="A">Pengguna A</option>
+                            <option value="C">Pengguna C</option>
+                        </select>
+                        <label>Jumlah:</label>
+                        <input id="amount-B" type="number" min="1" value="10" />
+                        <button id="send-B" class="btn-small"><i class="fas fa-paper-plane"></i> Kirim</button>
+                    </div>
+                </div>
+
+                <div class="wallet">
+                    <div class="wallet-header">
+                        <i class="fas fa-user-circle user-c"></i>
+                        <h4>Pengguna C</h4>
+                    </div>
+                    <div class="wallet-balance">
+                        <span>Saldo:</span>
+                        <span class="balance-amount" id="saldo-C">100</span> koin
+                    </div>
+                    <div class="wallet-controls">
+                        <label>Kepada:</label>
+                        <select id="receiver-C">
+                            <option value="A">Pengguna A</option>
+                            <option value="B">Pengguna B</option>
+                        </select>
+                        <label>Jumlah:</label>
+                        <input id="amount-C" type="number" min="1" value="10" />
+                        <button id="send-C" class="btn-small"><i class="fas fa-paper-plane"></i> Kirim</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mempool-section">
+                <h4><i class="fas fa-inbox"></i> Mempool (Transaksi Tertunda)</h4>
+                <textarea id="mempool" rows="3" placeholder="Transaksi akan muncul di sini. Contoh: A -> B : 10"></textarea>
+                <p class="info-text"><i class="fas fa-info-circle"></i> Transaksi tetap di mempool sampai ditambang ke dalam blok.</p>
+            </div>
+
+            <div class="consensus-controls">
+                <button id="btn-mine-all" class="btn-primary"><i class="fas fa-hammer"></i> Tambang Semua Transaksi</button>
+                <button id="btn-verify-consensus" class="btn-secondary"><i class="fas fa-check-circle"></i> Verifikasi Rantai</button>
+                <button id="btn-consensus" class="btn-success"><i class="fas fa-handshake"></i> Jalankan Konsensus</button>
+            </div>
+
+            <!-- Tabel Blockchain untuk Konsensus -->
+            <div class="table-container">
+                <h4><i class="fas fa-table"></i> Tabel Blockchain</h4>
+                <table id="blockchain-table-consensus">
+                    <thead>
+                        <tr>
+                            <th>Pengguna</th>
+                            <th>Blok #</th>
+                            <th>Hash</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blockchain-table-consensus-body">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <h3><i class="fas fa-network-wired"></i> Jaringan Blockchain (Salinan Setiap Pengguna)</h3>
+            <div class="chains-container">
+                <div class="user-chain">
+                    <h4><i class="fas fa-user-circle user-a"></i> Blockchain Pengguna A</h4>
+                    <div id="chain-A" class="chain-row"></div>
+                </div>
+                <div class="user-chain">
+                    <h4><i class="fas fa-user-circle user-b"></i> Blockchain Pengguna B</h4>
+                    <div id="chain-B" class="chain-row"></div>
+                </div>
+                <div class="user-chain">
+                    <h4><i class="fas fa-user-circle user-c"></i> Blockchain Pengguna C</h4>
+                    <div id="chain-C" class="chain-row"></div>
+                </div>
+            </div>
+
+            <div class="consensus-log">
+                <h4><i class="fas fa-clipboard-list"></i> Log Konsensus</h4>
+                <div id="consensus-log-entries">
+                    <div class="log-entry">
+                        <span class="log-timestamp">Sistem dimulai</span>
+                        <span class="log-action">Inisialisasi:</span>
+                        <span class="log-details">Aplikasi Laboratorium Blockchain dijalankan</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-lightbulb"></i> Mekanisme Konsensus:</h4>
+                <p>Dalam jaringan terdistribusi, setiap node menyimpan salinan blockchain-nya sendiri. Algoritma konsensus memastikan semua node sepakat pada status yang valid. Tombol "Konsensus" akan menyelaraskan semua rantai ke data mayoritas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: About Me -->
+    <div id="page-about" class="page">
+        <div class="page-header">
+            <h2><i class="fas fa-user"></i> About Me</h2>
+        </div>
+        
+        <div class="about-container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-photo">
+                        <img src="foto.jpg" alt="Foto Profil" class="profile-image">
+                    </div>
+                    <div class="profile-info">
+                        <h3>SITI MAULANA SHOFIYAH</h3>
+                        <p class="profile-title">Mahasiswa Teknologi Rekayasa Multimedia</p>
+                        <div class="profile-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Surabaya, Jawa Timur</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-details">
+                    <p>Mahasiswa Teknologi Rekayasa Multimedia di Politeknik Elektronika Negeri Surabaya yang memiliki minat
+                    pada desain antarmuka pengguna (UI/UX) dan pengembangan web (Front-End). Memiliki kemampuan
+                    merancang antarmuka digital yang seimbang antara estetika dan kegunaan. Berpengalaman dalam
+                    analisis kebutuhan pengguna, perancangan desain interaktif, serta penerapan desain ke dalam sistem
+                    berbasis web.</p>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-graduation-cap"></i> Pendidikan</h4>
+                        <ul>
+                            <li><strong>Politeknik Elektronika Negeri Surabaya</strong> (2023-Sekarang)</li>
+                            <li>Teknologi Rekayasa Multimedia</li>
+                            <li>Mempelajari pembuatan konten, jaringan multimedia, pengembangan web & aplikasi, dan teknologi imersif</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4><i class="fas fa-code"></i> Keahlian Teknis</h4>
+                        <div class="skills">
+                            <span class="skill-tag">UI/UX Design</span>
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Adobe Illustrator</span>
+                            <span class="skill-tag">Blender</span>
+                            <span class="skill-tag">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-card">
+                <h3><i class="fas fa-envelope"></i> Kontak & Lokasi</h3>
+                
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>sm.shofiyah@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Telepon</strong>
+                            <p>+62 857 3242 2898</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Lokasi</strong>
+                            <p>Surabaya, Jawa Timur, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mengintegrasikan Google Maps untuk lokasi Keputih, Surabaya -->
+                <div class="map-placeholder">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.306774774548!2d112.7986345749645!3d-7.290293994722616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf3b6b6b6b7%3A0x6b6b6b6b6b6b6b6b!2sKeputih%2C%20Surabaya!5e0!3m2!1sen!2sid!4v1234567890!5m2!1sen!2sid"
+                        width="600"
+                        height="450"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                
+                <div class="social-links">
+                    <h4>Terhubung dengan saya:</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h4><i class="fas fa-paper-plane"></i> Kirim Pesan</h4>
+                    <div class="form-group">
+                        <input type="text" placeholder="Nama Anda" id="contact-name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Anda" id="contact-email">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Pesan Anda" rows="3" id="contact-message"></textarea>
+                    </div>
+                    <button class="btn-primary" id="btn-send-message"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-link"></i>
+                <div>
+                    <h3>Laboratorium Pembelajaran Blockchain</h3>
+                    <p>Platform edukasi blockchain interaktif</p>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Simulasi</h4>
+                    <a href="#" data-tab="tab-hash"><i class="fas fa-hashtag"></i> Hash</a>
+                    <a href="#" data-tab="tab-block"><i class="fas fa-cube"></i> Blok</a>
+                    <a href="#" data-tab="tab-chain"><i class="fas fa-link"></i> Blockchain</a>
+                    <a href="#" data-tab="tab-ecc"><i class="fas fa-signature"></i> ECC Signature</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Belajar</h4>
+                    <a href="#" data-tab="tab-consensus"><i class="fas fa-users"></i> Konsensus</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Informasi</h4>
+                    <a href="#" data-tab="tab-about"><i class="fas fa-user"></i> Tentang Saya</a>
+                    <a href="#"><i class="fas fa-blog"></i> Blog</a>
+                </div>
+            </div>
+            
+            <div class="footer-social">
+                <h4>Ikuti</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Workshop Teknologi Blockchain | Dirancang untuk tujuan edukasi</p>
+            <p>Ini adalah alat simulasi untuk mempelajari konsep blockchain. Bukan untuk transaksi cryptocurrency nyata.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/elliptic/6.5.4/elliptic.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
